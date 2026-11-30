@@ -77,7 +77,7 @@
 
 <footer>© 2026 PWFCA | Powered by Mats AI</footer>
 
-<button id="mats-btn" onclick="toggleMats()">💬 Ask Mats AI</button>
+<button id="mats-btn" onclick="toggleMats()">💭 Ask Mats AI</button>
 
 <div id="mats-box">
   <div id="mats-header">
@@ -92,12 +92,7 @@
   <div id="mats-messages">
     <div class="msg bot">Hey! I'm Mats AI 🤖 I now know all your PWFCA subjects.
 
-Try me:
-• "Explain photosynthesis"
-• "What is Newton's second law?"
-• "Explain acids and bases"
-• "Solve x + 5 = 12"
-• "Quiz me on chemistry"
+
 
 What do you want to learn today?</div>
   </div>
@@ -132,76 +127,6 @@ function sendMats(){
 
 function getMatsReply(q){
   let s=q.toLowerCase();
-
-  // MATH SOLVER - simple
-  if(s.includes('solve') && s.includes('x')){
-    // x + 5 = 12 style
-    let m=s.match(/x\s*\+\s*(\d+)\s*=\s*(\d+)/);
-    if(m) return `Let's solve: x + ${m[1]} = ${m[2]}\n\nStep 1: Move ${m[1]} to other side\nx = ${m[2]} - ${m[1]}\nx = ${m[2]-m[1]} ✅\n\nWant another one? Try "solve x + 7 = 15"`;
-    let m2=s.match(/x\s*-\s*(\d+)\s*=\s*(\d+)/);
-    if(m2) return `x - ${m2[1]} = ${m2[2]}\nx = ${m2[2]} + ${m2[1]}\nx = ${Number(m2[2])+Number(m2[1])} ✅`;
-    let m3=s.match(/2x\s*=\s*(\d+)/);
-    if(m3) return `2x = ${m3[1]}\nx = ${m3[1]} / 2\nx = ${m3[1]/2} ✅`;
-    return "Send me like this: 'solve x + 5 = 12' and I will solve step by step.";
-  }
-
-  // QUIZ
-  if(s.includes('quiz')){
-    return `QUIZ TIME! 🎯\n\n1. What is the chemical symbol for water?\nA) CO2  B) H2O  C) O2\n\n2. What is force = ?\nA) m + a  B) m x a  C) m / a\n\n3. What is 5 x 6?\nA) 30  B) 25  C) 35\n\nReply with your answers like "B, B, A" and I will mark you!`;
-  }
-  if(s.match(/b.*b.*a/) || s.includes('b, b, a')) return "Marking... ✅✅✅\n1. H2O - Correct!\n2. F = m x a - Correct!\n3. 30 - Correct!\nYou got 3/3! You are a genius! 🔥 Want a harder quiz?";
-
-  // PHYSICS
-  if(s.includes('newton') || s.includes('force') || s.includes('motion')){
-    return "PHYSICS - Newton's Laws:\n\n1st Law: An object stays still or keeps moving unless a force pushes it. Example: A book stays on table until you push it.\n\n2nd Law: F = m x a. Force = mass x acceleration. Example: Pushing a heavy box needs more force than a light box.\n\n3rd Law: Every action has equal opposite reaction. Example: When you push wall, wall pushes you back.\n\nWant an example question? Ask 'Give me Newton question'";
-  }
-  if(s.includes('velocity') || s.includes('speed')) return "PHYSICS - Speed & Velocity:\nSpeed = Distance / Time. Example: If you walk 100m in 20s, Speed = 100/20 = 5 m/s.\nVelocity is speed WITH direction, e.g. 5 m/s North.\n\nFormula to remember: v = d / t";
-  if(s.includes('energy') || s.includes('power')) return "PHYSICS - Energy:\nKinetic Energy = 1/2 m v² (moving objects)\nPotential Energy = m g h (height objects)\nPower = Work / Time.\n\nExample: A ball on top of hill has Potential Energy, when it rolls it becomes Kinetic.";
-  if(s.includes('electric') || s.includes('current') || s.includes('voltage')) return "PHYSICS - Electricity:\nVoltage (V) = Current (I) x Resistance (R) → V = IR (Ohm's Law)\nCurrent is flow of electrons, measured in Amperes (A).\nExample: If V=12V, R=4Ω, then I = 12/4 = 3A.";
-
-  // CHEMISTRY
-  if(s.includes('acid') || s.includes('base') || s.includes('ph')){
-    return "CHEMISTRY - Acids & Bases:\n\nAcids: Taste sour, pH less than 7. Example: Lemon, Vinegar, HCl. Turns blue litmus RED.\nBases: Taste bitter, pH more than 7. Example: Soap, NaOH. Turns red litmus BLUE.\nNeutral: pH = 7. Example: Pure water.\n\nAcid + Base = Salt + Water (Neutralization)\nExample: HCl + NaOH → NaCl + H2O";
-  }
-  if(s.includes('periodic') || s.includes('element') || s.includes('atom')){
-    return "CHEMISTRY - Atom & Periodic Table:\nAtom = Proton (+) + Neutron (neutral) + Electron (-)\nProton in nucleus, Electron moves around.\n\nFirst 5 elements:\n1. H - Hydrogen\n2. He - Helium\n3. Li - Lithium\n4. Be - Beryllium\n5. B - Boron\n\nMetals are on left, Non-metals on right of table.";
-  }
-  if(s.includes('mole') || s.includes('chemical reaction') || s.includes('equation')){
-    return "CHEMISTRY - Balancing:\nExample: H2 + O2 → H2O is NOT balanced.\nBalanced: 2H2 + O2 → 2H2O\nRule: Same number of atoms on both sides.\n\nWant me to balance one? Type 'balance H2 + O2'";
-  }
-  if(s.includes('organic') || s.includes('hydrocarbon') || s.includes('alkane')){
-    return "CHEMISTRY S4 - Organic:\nAlkanes: Single bonds. CnH2n+2. Example: Methane CH4, Ethane C2H6\nAlkenes: Double bond. CnH2n. Example: Ethene C2H4\nAlkynes: Triple bond. CnH2n-2. Example: Ethyne C2H2\n\nRemember: Alkane = single, Alkene = double, Alkyne = triple.";
-  }
-
-  // BIOLOGY
-  if(s.includes('photosynthesis')){
-    return "BIOLOGY - Photosynthesis:\nPlants make food using sunlight.\n\nEquation:\n6CO2 + 6H2O + Sunlight → C6H12O6 + 6O2\n(Carbon dioxide + Water → Glucose + Oxygen)\n\nWhere: In chloroplasts (chlorophyll)\nWhy important: Gives us Oxygen to breathe!\n\nQuiz: What gas do plants take in? Answer: CO2";
-  }
-  if(s.includes('cell') || s.includes('mitosis') || s.includes('meiosis')){
-    return "BIOLOGY - The Cell:\nCell is the smallest unit of life.\nParts:\n• Nucleus - Controls cell (brain)\n• Mitochondria - Powerhouse (makes energy)\n• Cell membrane - Controls what enters\n• Cytoplasm - Jelly where things happen\n\nPlant cell has Cell wall + Chloroplast. Animal cell does NOT.";
-  }
-  if(s.includes('digestion') || s.includes('digestive') || s.includes('food')){
-    return "BIOLOGY - Digestion:\nMouth → Oesophagus → Stomach → Small Intestine → Large Intestine\n\nMouth: Chewing + saliva\nStomach: Acid breaks food\nSmall Intestine: Absorption of nutrients into blood\nLarge Intestine: Absorbs water, forms waste.";
-  }
-  if(s.includes('blood') || s.includes('heart') || s.includes('circulation')){
-    return "BIOLOGY - Heart & Blood:\nHeart pumps blood around body.\nRed Blood Cells: Carry Oxygen (have haemoglobin)\nWhite Blood Cells: Fight diseases\nPlatelets: Help clotting (stop bleeding)\n\nHeart has 4 chambers: 2 atria (top) + 2 ventricles (bottom)";
-  }
-  if(s.includes('ecosystem') || s.includes('food chain') || s.includes('food web')){
-    return "BIOLOGY - Food Chain:\nProducer → Consumer → Decomposer\nExample: Grass → Grasshopper → Frog → Snake → Hawk\n\nProducer makes food (plants)\nConsumer eats others\nDecomposer breaks dead things (bacteria, fungi)";
-  }
-
-  // MATH
-  if(s.includes('algebra') || s.includes('equation')) return "MATHS - Algebra:\nTo solve x + 5 = 12, move numbers to one side.\nx = 12 - 5 = 7.\n\nRule: What you do to one side, do to the other side.\nTry: 'solve x + 5 = 12'";
-  if(s.includes('pythag') || s.includes('triangle') || s.includes('trigonometry') || s.includes('sin') || s.includes('cos')) return "MATHS - Pythagoras & Triangle:\nFor right triangle: a² + b² = c² (c = hypotenuse/longest side)\nExample: 3² + 4² = 9+16=25 → c = √25 = 5\n\nSOH CAH TOA:\nSin = Opposite/Hypotenuse\nCos = Adjacent/Hypotenuse\nTan = Opposite/Adjacent";
-  if(s.includes('percentage') || s.includes('percent')) return "MATHS - Percentage:\n% means /100.\nExample: 20% of 50 = (20/100) x 50 = 10\nTo find %: (Part / Whole) x 100";
-  if(s.includes('area') || s.includes('perimeter')) return "MATHS - Area:\nRectangle: Length x Width\nTriangle: 1/2 x Base x Height\nCircle: π r² (π = 3.14)\n\nPerimeter = Add all sides around shape.";
-
-  // GENERAL
-  if(s.includes('hello') || s.includes('hi') || s.includes('hey')) return "Heyy! 👋 I know all your PWFCA subjects. Ask me any question like 'Explain photosynthesis' or 'What is Newton's law?'";
-  if(s.includes('pwfca') || s.includes('what is')) return "PWFCA is your study platform with Physics, Chemistry, Biology & Maths. I, Mats AI, can explain any topic from those subjects. Just ask!";
-  if(s.includes('thank')) return "You're welcome! Anytime 😊 Ask me another subject question!";
-  if(s.includes('who are you') || s.includes('mats')) return "I'm Mats AI, your PWFCA study buddy! I know Physics, Chemistry, Biology & Maths. Ask me to explain, solve, or quiz you!";
-  if(s.includes('subject')) return "Our Subjects:\n1. Physics - Newton, Energy, Electricity\n2. Chemistry - Acids, Atoms, Organic\n3. Biology - Photosynthesis, Cell, Digestion\n4. Maths - Algebra, Pythagoras, Percentage\n\nWhich one do you want? Type e.g. 'Explain photosynthesis'";
 
   return `Good question about "${q}"!\n\nI can help with:\n• Physics: Newton, Energy, Electricity\n• Chemistry: Acids, Atoms, Organic\n• Biology: Photosynthesis, Cell, Digestion\n• Maths: Algebra, Pythagoras\n\nTry asking more specific like "Explain photosynthesis" or "Solve x + 5 = 12"`;
 }
