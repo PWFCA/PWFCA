@@ -1,0 +1,16 @@
+{
+  "name": "PWFCA - Past Papers & Notes",
+  "short_name": "PWFCA",
+  "start_url": "/PWFCA/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "description": "PWFCA Past Papers, Notes and Mats AI",
+  "icons": [
+    {
+      "src": "https://pwfca.github.io/PWFCA/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
