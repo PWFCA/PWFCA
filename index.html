@@ -84,6 +84,11 @@
     <div style="display:flex;gap:10px;align-items:center"><img src="director.jpg"><div><b>Mats AI ✨</b><small style="display:block;font-size:11px">● Online - Knows All Subjects</small></div></div>
     <span style="cursor:pointer" onclick="toggleMats()">✕</span>
   </div>
+ <div style="padding:10px;background:#fff3cd;border-radius:10px">
+<b>🔑 OpenAI Key:</b><br>
+<input id="openaiKey" type="password" placeholder="Paste sk-... here" style="width:65%;padding:8px">
+<button onclick="localStorage.setItem('openai_key',document.getElementById('openaiKey').value);alert('Connected!')">Connect</button>
+ </div>
   <div id="mats-messages">
     <div class="msg bot">Hey! I'm Mats AI 🤖 I now know all your PWFCA subjects.
 
