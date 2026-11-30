@@ -206,6 +206,61 @@ function getMatsReply(q){
   return `Good question about "${q}"!\n\nI can help with:\n• Physics: Newton, Energy, Electricity\n• Chemistry: Acids, Atoms, Organic\n• Biology: Photosynthesis, Cell, Digestion\n• Maths: Algebra, Pythagoras\n\nTry asking more specific like "Explain photosynthesis" or "Solve x + 5 = 12"`;
 }
 </script>
+ <script>
+async function askMatsAIReal(){
+  const input = document.querySelector('#mats-input');
+  const msgBox = document.getElementById('mats-messages');
+  const key = localStorage.getItem('openai_key');
+  if(!key){ alert("Connect your key first!"); return; }
+  const prompt = input.value.trim();
+  if(!prompt) return;
+
+  // Show your message
+  msgBox.innerHTML += '<div style="text-align:right;margin:5px"><b>You:</b> '+prompt+'</div>';
+  input.value = '';
+  msgBox.innerHTML += '<div id="thinking"><b>Mats AI:</b> Thinking... 🧠</div>';
+  msgBox.scrollTop = msgBox.scrollHeight;
+
+  try{
+    // IMAGE?
+    if(prompt.toLowerCase().includes("generate image") || prompt.toLowerCase().includes("draw") || prompt.toLowerCase().includes("create image")){
+      const res = await fetch("https://api.openai.com/v1/images/generations", {
+        method:"POST",
+        headers:{"Authorization":"Bearer "+key, "Content-Type":"application/json"},
+        body: JSON.stringify({model:"dall-e-3", prompt:prompt, size:"1024x1024", n:1})
+      });
+      const data = await res.json();
+      document.getElementById('thinking').remove();
+      if(data.data){
+        msgBox.innerHTML += '<div><b>Mats AI:</b><br><img src="'+data.data[0].url+'" style="width:100%;border-radius:10px"></div>';
+      } else {
+        msgBox.innerHTML += '<div><b>Mats AI:</b> Image error: '+(data.error?.message || "Check billing")+'</div>';
+      }
+    } else {
+      // TEXT CHAT
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method:"POST",
+        headers:{"Authorization":"Bearer "+key, "Content-Type":"application/json"},
+        body: JSON.stringify({model:"gpt-4o-mini", messages:[{role:"system", content:"You are Mats AI, helpful assistant for PWFCA students."},{role:"user", content:prompt}]})
+      });
+      const data = await res.json();
+      document.getElementById('thinking').remove();
+      msgBox.innerHTML += '<div><b>Mats AI:</b> '+(data.choices?.[0]?.message?.content || "Error: "+data.error?.message)+'</div>';
+    }
+  } catch(e){
+    document.getElementById('thinking').remove();
+    msgBox.innerHTML += '<div><b>Mats AI:</b> Connection error: '+e.message+'</div>';
+  }
+  msgBox.scrollTop = msgBox.scrollHeight;
+}
+// Replace old send button
+setTimeout(()=>{
+  const btn = document.querySelector('#mats-send, button[onclick*="send"]');
+  // Find the send button near mats-input and re-wire it
+  const inputs = document.querySelectorAll('button');
+  inputs.forEach(b=>{ if(b.innerText.includes('Send') || b.innerText.includes('➤')){ b.onclick = askMatsAIReal; } });
+}, 1000);
+ </script>
 
 </body>
 </html>
