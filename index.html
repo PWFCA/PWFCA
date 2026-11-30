@@ -1,7 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PWFCA - Pass With  Flying Colours Academy</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        header {
+            background-color: #004d40;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #00695c;
+        }
+        nav button {
+            background-color: inherit;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 20px;
+            color: white;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        nav button:hover, nav button.active {
+            background-color: #004d40;
+            font-weight: bold;
+        }
+        .tab-content {
+            display: none;
+            padding: 30px;
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .director-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .director-card img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #004d40;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 400px;
+        }
+        input, select, button.submit-btn {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button.submit-btn {
+            background-color: #004d40;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button.submit-btn:hover {
+            background-color: #00332c;
+        }
+        .subject-card {
+            background: #e0f2f1;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to Our Institution</h1>
+</header>
+
+<nav>
+    <button class="tab-btn active" onclick="openTab(event, 'home')">Home</button>
+    <button class="tab-btn" onclick="openTab(event, 'subjects')">Subjects</button>
+    <button class="tab-btn" onclick="openTab(event, 'pay')">Pay</button>
+    <button class="tab-btn" onclick="openTab(event, 'director')">About the Director</button>
+</nav>
+
+<div id="home" class="tab-content active">
+    <h2>Home</h2>
+    <p>Welcome to our official website. Use the navigation tabs above to explore our subjects, make fee payments, or learn more about our leadership.</p>
+</div>
+
+<div id="subjects" class="tab-content">
+    <h2>Our Subjects</h2>
+    <p>Click on a subject below to view details:</p>
+    <div class="subject-card" onclick="alert('Mathematics covers Algebra, Geometry, and Calculus.')">
+        <strong>Mathematics</strong> — Click for syllabus overview
+    </div>
+    <div class="subject-card" onclick="alert('Sciences include Physics, Chemistry, and Biology.')">
+        <strong>Sciences</strong> — Click for syllabus overview
+    </div>
+    <div class="subject-card" onclick="alert('Computer Studies covers Programming, Web Design, and ICT.')">
+        <strong>Computer Studies</strong> — Click for syllabus overview
+    </div>
+</div>
+
+<div id="pay" class="tab-content">
+    <h2>Make a Payment</h2>
+    <form onsubmit="handlePayment(event)">
+        <label for="studentName">Student Name:</label>
+        <input type="text" id="studentName" required placeholder="Enter full name">
+
+        <label for="amount">Amount (UGX):</label>
+        <input type="number" id="amount" required placeholder="e.g. 50000">
+
+        <label for="method">Payment Method:</label>
+        <select id="method">
+            <option value="Mobile Money">Mobile Money</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Card">Debit/Credit Card</option>
+        </select>
+
+        <button type="submit" class="submit-btn">Proceed to Pay</button>
+    </form>
+    <p id="payStatus" style="color: green; font-weight: bold;"></p>
+</div>
+
+<div id="director" class="tab-content">
+    <h2>About the Director</h2>
+    <div class="director-card">
+        <!-- Replace 'director.jpg' with your actual image file path -->
+        <img src="director.jpg" alt="Director's Photo" onerror="this.src='https://via.placeholder.com/180?text=Director+Photo'">
+        <div>
+            <h3>Director's Name</h3>
+            <p>Our Director is dedicated to academic excellence, innovation, and empowering students with practical skills for the future.</p>
+            <p>With years of experience in education and leadership, the Director ensures every learner receives quality mentorship and support.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        const contents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < contents.length; i++) {
+            contents[i].classList.remove("active");
+        }
+
+        const buttons = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < buttons.length; i++) {
+            buttons[i].classList.remove("active");
+        }
+
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    function handlePayment(event) {
+        event.preventDefault();
+        const name = document.getElementById("studentName").value;
+        const amount = document.getElementById("amount").value;
+        const method = document.getElementById("method").value;
+        document.getElementById("payStatus").textContent = 
+            `Payment request of UGX ${amount} for ${name} via ${method} has been initiated!`;
+    }
+</script>
+
+</body>
+  </html>
   
