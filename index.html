@@ -261,6 +261,41 @@ setTimeout(()=>{
   inputs.forEach(b=>{ if(b.innerText.includes('Send') || b.innerText.includes('➤')){ b.onclick = askMatsAIReal; } });
 }, 1000);
  </script>
+ <script>
+async function askMatsAIReal(){
+  const input = document.querySelector('#mats-input');
+  const msgBox = document.getElementById('mats-messages');
+  const prompt = input.value.trim();
+  if(!prompt) return;
+
+  msgBox.innerHTML += '<div style="text-align:right;margin:5px"><b>You:</b> '+prompt+'</div>';
+  input.value = '';
+  msgBox.innerHTML += '<div id="thinking"><b>Mats AI:</b> Thinking... 🧠</div>';
+  msgBox.scrollTop = msgBox.scrollHeight;
+
+  try{
+    if(prompt.toLowerCase().includes("generate image") || prompt.toLowerCase().includes("draw") || prompt.toLowerCase().includes("create image") || prompt.toLowerCase().includes("image of") || prompt.toLowerCase().includes("picture")){
+      const imgUrl = "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) + "?width=1024&height=1024&seed=" + Math.floor(Math.random()*99999);
+      document.getElementById('thinking').remove();
+      msgBox.innerHTML += '<div><b>Mats AI:</b><br><img src="'+imgUrl+'" style="width:100%;border-radius:10px"></div>';
+    } else {
+      // FREE TEXT - No key needed!
+      const res = await fetch("https://text.pollinations.ai/" + encodeURIComponent("You are Mats AI, helpful for PWFCA students. Answer clearly: " + prompt));
+      const text = await res.text();
+      document.getElementById('thinking').remove();
+      msgBox.innerHTML += '<div><b>Mats AI:</b> '+text+'</div>';
+    }
+  } catch(e){
+    const t = document.getElementById('thinking'); if(t) t.remove();
+    msgBox.innerHTML += '<div><b>Mats AI:</b> Error: '+e.message+'</div>';
+  }
+  msgBox.scrollTop = msgBox.scrollHeight;
+}
+setTimeout(()=>{
+  const inputs = document.querySelectorAll('button');
+  inputs.forEach(b=>{ if(b.innerText.includes('Send') || b.innerText.includes('➤')){ b.onclick = askMatsAIReal; } });
+}, 1000);
+ </script>
 
 </body>
 </html>
