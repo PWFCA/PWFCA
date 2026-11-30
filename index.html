@@ -296,6 +296,25 @@ setTimeout(()=>{
   inputs.forEach(b=>{ if(b.innerText.includes('Send') || b.innerText.includes('➤')){ b.onclick = askMatsAIReal; } });
 }, 1000);
  </script>
-
+ 
+<script>
+// Hide old OpenAI key box - we are 100% FREE now!
+setTimeout(()=>{
+  document.querySelectorAll('div, p, label').forEach(el=>{
+    if(el.innerText && el.innerText.includes('OpenAI Key')){
+      el.style.display = 'none';
+    }
+    if(el.innerText && el.innerText.includes('Connect') && el.innerText.includes('OpenAI')){
+      el.style.display = 'none';
+    }
+  });
+  // Hide any yellow box
+  document.querySelectorAll('input').forEach(inp=>{
+    if(inp.placeholder && inp.placeholder.toLowerCase().includes('key')){
+      inp.parentElement.style.display = 'none';
+    }
+  });
+}, 1000);
+</script>
 </body>
 </html>
