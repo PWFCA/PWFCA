@@ -5,10 +5,10 @@
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#2563eb",
-  "description": "PWFCA Past Papers, Notes and Mats AI",
+  "description": "PWFCA Past Papers, Notes and Resources",
   "icons": [
     {
-      "src": "https://pwfca.github.io/PWFCA/director.jpg",
+      "src": "https://pwfca.github.io/PWFCA/IMG_20261130_230502.jpg",
       "sizes": "512x512",
       "type": "image/jpeg"
     }
