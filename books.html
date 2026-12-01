@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PWFCA | Digital Library</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+header {
+    background: #111827;
+    padding: 22px 15px;
+    text-align: center;
+    border-bottom: 3px solid #facc15;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #facc15;
+}
+
+header p {
+    color: #cbd5e1;
+    margin-top: 8px;
+}
+
+.hero {
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.hero h1 {
+    color: #facc15;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 15px;
+}
+
+.section-title {
+    margin: 20px 0 15px;
+    color: #facc15;
+    font-size: 21px;
+}
+
+.classes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.class-btn {
+    padding: 17px 5px;
+    border: 2px solid #334155;
+    border-radius: 12px;
+    background: #1e293b;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.class-btn.active {
+    background: #facc15;
+    color: #111827;
+    border-color: #facc15;
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.subject {
+    background: #1e293b;
+    padding: 20px 10px;
+    border-radius: 14px;
+    text-align: center;
+    border: 1px solid #334155;
+    cursor: pointer;
+}
+
+.subject:hover {
+    border-color: #facc15;
+}
+
+.subject .emoji {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.subject h3 {
+    color: #facc15;
+}
+
+.subject p {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 7px;
+}
+
+.search {
+    width: 100%;
+    padding: 14px;
+    margin: 20px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+.notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.note {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 18px;
+    border-radius: 13px;
+}
+
+.note h3 {
+    color: #facc15;
+    margin-bottom: 8px;
+}
+
+.note p {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.actions a {
+    flex: 1;
+    text-align: center;
+    padding: 11px 5px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.view {
+    background: #16a34a;
+    color: white;
+}
+
+.download {
+    background: #facc15;
+    color: #111827;
+}
+
+.back {
+    background: #475569;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #cbd5e1;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 12px;
+    background: #111827;
+    color: #cbd5e1;
+    margin-top: 40px;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: #facc15;
+}
+
+@media(max-width: 450px) {
+    .classes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎓 PWFCA</div>
+    <h2>PASS WITH FLYING COLOURS ACADEMY</h2>
+    <p>Digital Learning Library</p>
+</header>
+
+<div class="hero">
+    <h1>📚 STUDENT BOOKS LIBRARY</h1>
+    <p>
+        Welcome to PWFCA Digital Library.<br>
+        Access your Mathematics and Science notes
+        anytime, anywhere.
+    </p>
+</div>
+
+<div class="container">
+
+    <!-- CLASS SELECTION -->
+    <section id="classSection">
+        <h2 class="section-title">📖 Select Your Class</h2>
+
+        <div class="classes">
+            <button class="class-btn active" onclick="selectClass('S1',this)">S.1</button>
+            <button class="class-btn" onclick="selectClass('S2',this)">S.2</button>
+            <button class="class-btn" onclick="selectClass('S3',this)">S.3</button>
+            <button class="class-btn" onclick="selectClass('S4',this)">S.4</button>
+        </div>
+
+        <h2 class="section-title">🧪 Choose Your Subject</h2>
+
+        <div class="subjects">
+            <div class="subject" onclick="selectSubject('Mathematics')">
+                <div class="emoji">📐</div>
+                <h3>Mathematics</h3>
+                <p>Calculations, algebra and geometry</p>
+            </div>
+
+            <div class="subject" onclick="selectSubject('Biology')">
+                <div class="emoji">🌱</div>
+                <h3>Biology</h3>
+                <p>Living organisms and life processes</p>
+            </div>
+
+            <div class="subject" onclick="selectSubject('Chemistry')">
+                <div class="emoji">⚗️</div>
+                <h3>Chemistry</h3>
+                <p>Matter, elements and reactions</p>
+            </div>
+
+            <div class="subject" onclick="selectSubject('Physics')">
+                <div class="emoji">⚡</div>
+                <h3>Physics</h3>
+                <p>Energy, forces and electricity</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTES SECTION -->
+    <section id="notesSection" class="hidden">
+
+        <button class="back" onclick="goBack()">← Back to subjects</button>
+
+        <h2 class="section-title" id="notesTitle">
+            Available Notes
+        </h2>
+
+        <input
+            type="search"
+            id="search"
+            class="search"
+            placeholder="🔍 Search for a topic or note..."
+            oninput="showNotes()"
+        >
+
+        <div class="notes" id="notesList"></div>
+
+    </section>
+
+</div>
+
+<footer>
+    <strong>PWFCA - PASS WITH FLYING COLOURS ACADEMY</strong>
+    <p>Quality Education • Digital Learning • Success</p>
+    <p>Director: Tumuramye Mathias</p>
+    <p>📍 Mbarara District, Uganda</p>
+    <p>© 2026 PWFCA. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// ==================================
+// PWFCA DIGITAL LIBRARY
+// ==================================
+
+// Add your PDF files in the books folder.
+// Example: books/S1/Mathematics.pdf
+
+let currentClass = "S1";
+let currentSubject = "";
+
+
+// ==================================
+// ADD YOUR NOTES HERE
+// ==================================
+
+const library = {
+
+    S1: {
+        Mathematics: [
+            {title:"Mathematics Notes", file:"Mathematics.pdf"},
+            {title:"Mathematics Exercises", file:"Exercises.pdf"}
+        ],
+        Biology: [
+            {title:"Biology Notes", file:"Biology.pdf"}
+        ],
+        Chemistry: [
+            {title:"Chemistry Notes", file:"Chemistry.pdf"}
+        ],
+        Physics: [
+            {title:"Physics Notes", file:"Physics.pdf"}
+        ]
+    },
+
+    S2: {
+        Mathematics: [
+            {title:"Mathematics Notes", file:"Mathematics.pdf"}
+        ],
+        Biology: [
+            {title:"Biology Notes", file:"Biology.pdf"}
+        ],
+        Chemistry: [
+            {title:"Chemistry Notes", file:"Chemistry.pdf"}
+        ],
+        Physics: [
+            {title:"Physics Notes", file:"Physics.pdf"}
+        ]
+    },
+
+    S3: {
+        Mathematics: [
+            {title:"Mathematics Notes", file:"Mathematics.pdf"}
+        ],
+        Biology: [
+            {title:"Biology Notes", file:"Biology.pdf"}
+        ],
+        Chemistry: [
+            {title:"Chemistry Notes", file:"Chemistry.pdf"}
+        ],
+        Physics: [
+            {title:"Physics Notes", file:"Physics.pdf"}
+        ]
+    },
+
+    S4: {
+        Mathematics: [
+            {title:"Mathematics Notes", file:"Mathematics.pdf"}
+        ],
+        Biology: [
+            {title:"Biology Notes", file:"Biology.pdf"}
+        ],
+        Chemistry: [
+            {title:"Chemistry Notes", file:"Chemistry.pdf"}
+        ],
+        Physics: [
+            {title:"Physics Notes", file:"Physics.pdf"}
+        ]
+    }
+
+};
+
+
+// ==================================
+// SELECT CLASS
+// ==================================
+
+function selectClass(cls, button) {
+
+    currentClass = cls;
+
+    document.querySelectorAll(".class-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+
+// ==================================
+// SELECT SUBJECT
+// ==================================
+
+function selectSubject(subject) {
+
+    currentSubject = subject;
+
+    document.getElementById("classSection")
+        .classList.add("hidden");
+
+    document.getElementById("notesSection")
+        .classList.remove("hidden");
+
+    document.getElementById("notesTitle").textContent =
+        currentClass + " " + currentSubject + " Notes";
+
+    document.getElementById("search").value = "";
+
+    showNotes();
+
+    window.scrollTo(0, 0);
+}
+
+
+// ==================================
+// DISPLAY NOTES
+// ==================================
+
+function showNotes() {
+
+    const list = document.getElementById("notesList");
+
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    list.innerHTML = "";
+
+    const notes =
+        library[currentClass][currentSubject] || [];
+
+    const filtered = notes.filter(note =>
+        note.title.toLowerCase().includes(search)
+    );
+
+    if (filtered.length === 0) {
+        list.innerHTML =
+            '<div class="empty">📚 No notes available yet. Check again soon!</div>';
+        return;
+    }
+
+    filtered.forEach(note => {
+
+        const path =
+            "books/" + currentClass + "/" +
+            currentSubject + "/" + note.file;
+
+        list.innerHTML += `
+
+            <div class="note">
+
+                <h3>📘 ${note.title}</h3>
+
+                <p>
+                    Class: ${currentClass}<br>
+                    Subject: ${currentSubject}
+                </p>
+
+                <div class="actions">
+
+                    <a class="view"
+                       href="${path}"
+                       target="_blank">
+                       View
+                    </a>
+
+                    <a class="download"
+                       href="${path}"
+                       download>
+                       Download
+                    </a>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+// ==================================
+// BACK TO SUBJECTS
+// ==================================
+
+function goBack() {
+
+    document.getElementById("notesSection")
+        .classList.add("hidden");
+
+    document.getElementById("classSection")
+        .classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+}
+
+</script>
+
+</body>
+                  </html>
+                  
