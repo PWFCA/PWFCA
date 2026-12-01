@@ -86,8 +86,7 @@ if ('serviceWorker' in navigator) {
 <footer>© 2026 PWFCA | Powered by Mats AI</footer>
 
 <button id="mats-btn" onclick="toggleMats()">💭 Ask Mats AI</button>
-
-<div id="mats-box">
+ <div id="mats-box" style="display:none">
   <div id="mats-header">
     <div style="display:flex;gap:10px;align-items:center"><img src="director.jpg"><div><b>Mats AI ✨</b><small style="display:block;font-size:11px">● Online - Knows All Subjects</small></div></div>
     <span style="cursor:pointer" onclick="toggleMats()">✕</span>
@@ -98,7 +97,7 @@ if ('serviceWorker' in navigator) {
 <button onclick="localStorage.setItem('openai_key',document.getElementById('openaiKey').value);alert('Connected!')">Connect</button>
  </div>
   <div id="mats-messages">
-    <div class="msg bot">Hey! I'm Mats AI 🤖 I now know all your PWFCA subjects.
+    <div class="msg bot">Hey! I'm Mats AI 🧠 Ask Me Anything 
 
 
 
